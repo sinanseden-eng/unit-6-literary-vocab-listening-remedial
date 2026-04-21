@@ -112,12 +112,14 @@
 
         @media print {
             @page { size: A4 portrait; margin: 15mm; }
-            body { background-color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.5pt; }
+            html, body { height: auto !important; overflow: visible !important; background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.5pt; }
+            .h-full { height: auto !important; }
+            .overflow-auto { overflow: visible !important; }
             .print-hide { display: none !important; }
             .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
             .page-break { page-break-before: always; }
-            .animate-in, .delay-1, .delay-2, .delay-3, .delay-4 { animation: none !important; opacity: 1 !important; }
-            .worksheet-page { border: none !important; border-radius: 0 !important; margin-bottom: 0 !important; }
+            .animate-in, .delay-1, .delay-2, .delay-3, .delay-4 { animation: none !important; opacity: 1 !important; transform: none !important; }
+            .worksheet-page { border: none !important; border-radius: 0 !important; margin-bottom: 0 !important; box-shadow: none !important; }
         }
     </style>
 </head>
