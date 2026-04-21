@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poetry Vocabulary Matching Activity</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #1a1a2e;
+            line-height: 1.6;
+        }
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        .body-serif { font-family: 'Crimson Pro', serif; }
+
+        .blank-line {
+            display: inline-block;
+            border-bottom: 2px dotted #6b5c8a;
+            width: 150px;
+            margin: 0 6px;
+            vertical-align: baseline;
+        }
+
+        .match-line {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d4c5e8;
+            border-radius: 8px;
+            width: 36px;
+            height: 36px;
+            font-weight: bold;
+            color: #4a3670;
+            background: #f8f5fd;
+        }
+
+        .section-badge {
+            background: linear-gradient(135deg, #4a3670 0%, #6b5c8a 100%);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .question-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #4a3670;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .vocab-card {
+            background: white;
+            border: 1px solid #e8e0f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.2s;
+        }
+
+        .definition-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0ecf5;
+        }
+        .definition-row:last-child { border-bottom: none; }
+
+        .ornament {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #4a3670, #c9a0dc, transparent);
+            border-radius: 2px;
+        }
+
+        .watermark-text {
+            position: absolute;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 12rem;
+            font-weight: 700;
+            color: rgba(74, 54, 112, 0.03);
+            pointer-events: none;
+            line-height: 1;
+            z-index: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.6s ease-out forwards; }
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        @media print {
+            @page { size: A4 portrait; margin: 15mm; }
+            body { background-color: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.5pt; }
+            .print-hide { display: none !important; }
+            .shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: none !important; }
+            .page-break { page-break-before: always; }
+            .animate-in, .delay-1, .delay-2, .delay-3, .delay-4 { animation: none !important; opacity: 1 !important; }
+            .worksheet-page { border: none !important; border-radius: 0 !important; margin-bottom: 0 !important; }
+        }
+    </style>
+</head>
+<body class="h-full" style="background: linear-gradient(160deg, #f5f0fa 0%, #eee8f5 30%, #f0e8f0 60%, #ece4f0 100%);">
+    <div class="w-full h-full overflow-auto">
+        <div class="max-w-4xl mx-auto py-8 px-4 md:px-8">
+            
+            <!-- Print Button Header -->
+            <div class="print-hide mb-8 animate-in">
+                <div class="relative overflow-hidden rounded-2xl border border-white/40 shadow-lg" style="background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #4a3670 100%);">
+                    <div class="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10" style="background: radial-gradient(circle, #c9a0dc, transparent 70%); transform: translate(30%, -30%);"></div>
+                    <div class="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-10" style="background: radial-gradient(circle, #8b6bb0, transparent 70%); transform: translate(-30%, 30%);"></div>
+                    <div class="relative p-8 text-center">
+                        <div class="inline-flex items-center gap-2 text-purple-300/80 text-xs tracking-[0.3em] uppercase font-semibold mb-3">
+                            <span class="w-8 h-px bg-purple-400/40"></span> Printable Worksheet <span class="w-8 h-px bg-purple-400/40"></span>
+                        </div>
+                        <h1 class="serif text-3xl md:text-4xl font-bold text-white mb-2">Poetry Vocabulary & Listening</h1>
+                        <p class="text-purple-200/70 text-sm mb-6">Teacher Answer Key is on Page 2</p>
+                        <button onclick="window.print()" class="group inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-semibold py-3 px-8 rounded-full border border-white/20 hover:border-white/40 transition-all duration-300 text-sm tracking-wide"> 
+                            <i data-lucide="printer" style="width:18px;height:18px;"></i> Print Activity 
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKSHEET PAGE 1 -->
+            <div class="worksheet-page relative bg-white p-8 md:p-12 rounded-2xl border border-purple-100/60 shadow-xl mb-8 animate-in delay-1" style="box-shadow: 0 4px 40px rgba(74,54,112,0.08);">
+                <div class="watermark-text" style="top: 60px; right: -30px; transform: rotate(-12deg);">λ</div>
+                
+                <!-- Header -->
+                <div class="relative pb-6 mb-8">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+                        <div>
+                            <div class="ornament mb-4"></div>
+                            <h1 class="serif text-3xl md:text-4xl font-bold" style="color: #1a1a2e;">The Language of Poetry & Communication</h1>
+                            <p class="text-xs font-bold tracking-[0.25em] uppercase mt-3" style="color: #6b5c8a;">Unit 6 Literature Vocabulary</p>
+                        </div>
+                        <div class="text-right space-y-3 flex-shrink-0">
+                            <p class="text-sm font-medium" style="color:#4a3670;">Name: <span class="inline-block w-48 border-b-2 border-dotted" style="border-color:#d4c5e8;"></span></p>
+                            <p class="text-sm font-medium" style="color:#4a3670;">Date: <span class="inline-block w-48 border-b-2 border-dotted" style="border-color:#d4c5e8;"></span></p>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, #4a3670, #d4c5e8, transparent);"></div>
+                </div>
+
+                <!-- Part 1: Anita Lee Interview Listening -->
+                <section class="mb-10 animate-in delay-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="section-badge"><i data-lucide="headphones" style="width:14px;height:14px;"></i> Part 1: Anita Lee Interview (Listening)</span>
+                    </div>
+                    <p class="body-serif text-base mb-6 italic" style="color:#5a4a6a;">You will hear an interview with a woman called Anita Lee, who runs a successful business producing ready-made Chinese meals. For questions 9-18, complete the sentences.</p>
+                    
+                    <div class="body-serif text-base space-y-5 p-6 rounded-xl" style="background: linear-gradient(135deg, #faf8fd 0%, #f5f0fa 100%); border: 1px solid #e8e0f0;">
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">9</span>
+                            <p>People in millions of British <span class="blank-line"></span> eat Anita Lee's meals.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">10</span>
+                            <p>The Chinese meals which Anita bought didn't taste like the food cooked by <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">11</span>
+                            <p>In order to cook for herself, Anita had to find authentic Chinese <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">12</span>
+                            <p>A friend of Anita's who was the owner of the local Chinese restaurant had trouble keeping <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">13</span>
+                            <p>Increased demand made it necessary for Anita to hire people <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">14</span>
+                            <p>Anita's company was given the top prize for ethnic food by a well-known food <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">15</span>
+                            <p>She needed money to expand the company, but she didn't want to get a <span class="blank-line"></span> from the bank.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">16</span>
+                            <p>Lania Foods wanted to make changes in the way that the <span class="blank-line"></span> was produced.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">17</span>
+                            <p>In order to buy back her company, Anita was forced to sell <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="question-num">18</span>
+                            <p>Becoming Businesswoman of the Year was Anita's <span class="blank-line"></span>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Part 2: Definition Match -->
+                <section class="mb-10 animate-in delay-3">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="section-badge"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Part 2: Definition Match</span>
+                    </div>
+                    <p class="body-serif text-base mb-6 italic" style="color:#5a4a6a;">Match the poetry and literature terms on the left with their correct definitions on the right. Write the letter in the blank space provided.</p>
+                    
+                    <div class="grid md:grid-cols-12 gap-6">
+                        <!-- Words Column -->
+                        <div class="md:col-span-4">
+                            <div class="space-y-3">
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">1. Theme</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">2. Lyrical</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">3. Descriptive</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">4. Free Verse</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">5. Repetition</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">6. Rhyme</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">7. Narrative</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">8. Metaphor</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">9. Tone</span></div>
+                                <div class="vocab-card flex items-center gap-3"><span class="match-line"></span> <span class="font-semibold">10. Structure</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Definitions Column -->
+                        <div class="md:col-span-8">
+                            <div class="space-y-2 body-serif text-sm" style="color: #3a2d50;">
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">A.</span><span>The arrangement of lines and stanzas that make up a poem.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">B.</span><span>Giving detailed illustrations or explanations of a scene or object.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">C.</span><span>The general character, mood, or attitude of a piece of writing.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">D.</span><span>The action of using the same word or phrase multiple times for emphasis.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">E.</span><span>A poem that tells a story or gives an account of connected events.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">F.</span><span>Expressing the writer's deep emotions in an imaginative and beautiful way.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">G.</span><span>A figure of speech that directly compares two things to show a hidden similarity.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">H.</span><span>The underlying message, lesson, or main idea of a literary work.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">I.</span><span>Poetry that does not have a strict, predictable rhythm or pattern of sound.</span></div>
+                                <div class="definition-row"><span class="font-bold flex-shrink-0" style="color:#4a3670;">J.</span><span>The matching of sounds at the ends of lines of poetry.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Part 3: Literary Situations -->
+                <section class="mb-10 animate-in delay-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="section-badge"><i data-lucide="pen-tool" style="width:14px;height:14px;"></i> Part 3: Literary Situations</span>
+                    </div>
+                    <p class="body-serif text-base mb-6 italic" style="color:#5a4a6a;">Read the short literary situations below. Fill in the blanks with the correct vocabulary word from Part 2.</p>
+                    
+                    <div class="space-y-4 text-sm" style="color: #3a2d50;">
+                        <div class="vocab-card leading-relaxed">
+                            <p><strong style="color:#4a3670;">Situation 1:</strong> When Joseph Bruchac wrote "Ellis Island," he deliberately avoided strict, matching sounds at the ends of his lines and uniform stanzas. His lines flow naturally, almost like a conversation, reflecting his complex thoughts about his mixed heritage. Because it lacks a predictable pattern, this poem is a perfect example of <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="vocab-card leading-relaxed">
+                            <p><strong style="color:#4a3670;">Situation 2:</strong> In "Ellis Island," Bruchac refers to the Statue of Liberty as a "tall woman, green as dreams." He doesn't just say "the statue is green"; he compares it to dreams to show the hopes of the arriving immigrants. This figure of speech is a powerful <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="vocab-card leading-relaxed">
+                            <p><strong style="color:#4a3670;">Situation 3:</strong> James Weldon Johnson writes about Manhattan with intense passion. He proudly declares his love for its "shining towers" and even its "slums." This triumphant and deeply emotional attitude gives the poem a very strong and recognizable <span class="blank-line"></span>.</p>
+                        </div>
+                        <div class="vocab-card leading-relaxed">
+                            <p><strong style="color:#4a3670;">Situation 4:</strong> Johnson's poem "My City" is a classic sonnet. It consists of exactly 14 lines, and the endings of the lines match perfectly in an A-B-B-A pattern. This careful arrangement of sounds at the end of the lines is called <span class="blank-line"></span>.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Part 4: Guess the Tone -->
+                <section class="animate-in delay-4">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="section-badge"><i data-lucide="message-circle" style="width:14px;height:14px;"></i> Part 4: Guess the Tone</span>
+                    </div>
+                    <p class="body-serif text-base mb-4 italic" style="color:#5a4a6a;">Read the five short texts below. Use the word bank to identify the specific <strong>tone</strong> (the writer's attitude or emotion) of each text. Then, <strong class="underline decoration-purple-400 underline-offset-2" style="color:#4a3670;">underline</strong> the key words or phrases in each text that led you to your answer.</p>
+                    
+                    <div class="mb-6 p-4 rounded-xl text-center" style="background: #f8f5fd; border: 1px solid #e8e0f0;">
+                        <p class="text-[10px] tracking-[0.2em] uppercase font-bold mb-3" style="color:#6b5c8a;">Tone Word Bank</p>
+                        <div class="flex flex-wrap justify-center gap-4 text-sm font-semibold" style="color:#4a3670;">
+                            <span>Pessimistic</span> • <span>Hopeful</span> • <span>Melancholic</span> • <span>Angry</span> • <span>Grateful</span> • <span>Anxious</span> • <span>Nostalgic</span> • <span>Sarcastic</span> • <span>Suspicious</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-sm" style="color: #3a2d50;">
+                        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center vocab-card">
+                            <div class="flex-grow w-full">
+                                <p><strong>1.</strong> "I still remember the sweet smell of my grandmother's kitchen on Sunday mornings. The warm scent of baking bread would drift through the old wooden house, making me feel completely safe and loved. I wish I could go back to those simple, beautiful days."</p>
+                            </div>
+                            <div class="flex-shrink-0 whitespace-nowrap font-bold w-full md:w-auto text-right md:text-left" style="color:#4a3670;">
+                                Tone: <span class="blank-line"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center vocab-card">
+                            <div class="flex-grow w-full">
+                                <p><strong>2.</strong> "It is absolutely unacceptable that the city council decided to tear down the historic library! They completely ignored the protests of the local residents and destroyed a beautiful building just to build another ugly, boring parking lot."</p>
+                            </div>
+                            <div class="flex-shrink-0 whitespace-nowrap font-bold w-full md:w-auto text-right md:text-left" style="color:#4a3670;">
+                                Tone: <span class="blank-line"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center vocab-card">
+                            <div class="flex-grow w-full">
+                                <p><strong>3.</strong> "Although it has been a very difficult year for our neighborhood, I truly believe the worst is behind us. With the new community center opening next month, we have a fantastic opportunity to rebuild, learn, and support each other."</p>
+                            </div>
+                            <div class="flex-shrink-0 whitespace-nowrap font-bold w-full md:w-auto text-right md:text-left" style="color:#4a3670;">
+                                Tone: <span class="blank-line"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center vocab-card">
+                            <div class="flex-grow w-full">
+                                <p><strong>4.</strong> "He stood alone in the empty, dark hallway, holding his breath. The only sound was the slow, steady dripping of water from a broken pipe. Suddenly, he heard a quiet, heavy footstep on the stairs directly above him."</p>
+                            </div>
+                            <div class="flex-shrink-0 whitespace-nowrap font-bold w-full md:w-auto text-right md:text-left" style="color:#4a3670;">
+                                Tone: <span class="blank-line"></span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 items-start md:items-center vocab-card">
+                            <div class="flex-grow w-full">
+                                <p><strong>5.</strong> "Oh, I just love it when my alarm clock doesn't go off. There is nothing quite like the joy of running to the bus stop in the freezing rain, only to watch the bus drive away right in front of your face. What a perfect start to the day!"</p>
+                            </div>
+                            <div class="flex-shrink-0 whitespace-nowrap font-bold w-full md:w-auto text-right md:text-left" style="color:#4a3670;">
+                                Tone: <span class="blank-line"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+            
+            <!-- PAGE BREAK -->
+            <div class="page-break"></div>
+
+            <!-- ANSWER KEY PAGE 2 -->
+            <div class="worksheet-page relative bg-white p-8 md:p-12 rounded-2xl border border-purple-100/60 shadow-xl mt-8 animate-in delay-4" style="box-shadow: 0 4px 40px rgba(74,54,112,0.08);">
+                <div class="watermark-text" style="top: 40px; right: -20px; transform: rotate(-12deg);">✓</div>
+                
+                <div class="relative pb-6 mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="ornament"></div>
+                    </div>
+                    <h2 class="serif text-3xl font-bold mt-4" style="color: #1a1a2e;">Teacher Answer Key</h2>
+                    <p class="text-xs font-bold tracking-[0.25em] uppercase mt-2" style="color: #6b5c8a;">Poetry Vocabulary & Listening Worksheet</p>
+                    <div class="absolute bottom-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, #4a3670, #d4c5e8, transparent);"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- Column 1 Key -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="section-badge"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Part 1: Anita Lee Key</span>
+                        </div>
+                        <p class="text-xs italic mb-4" style="color:#5a4a6a;">Note: Review against the official audio transcript.</p>
+                        <div class="grid grid-cols-2 gap-2 text-sm font-mono mb-10" style="color:#4a3670;">
+                            <p>9. <strong>[ homes ]</strong></p>
+                            <p>10. <strong>[ her mother ]</strong></p>
+                            <p>11. <strong>[ ingredients ]</strong></p>
+                            <p>12. <strong>[ good cooks ]</strong></p>
+                            <p>13. <strong>[ to help ]</strong></p>
+                            <p>14. <strong>[ magazine ]</strong></p>
+                            <p>15. <strong>[ loan ]</strong></p>
+                            <p>16. <strong>[ food ]</strong></p>
+                            <p>17. <strong>[ her house ]</strong></p>
+                            <p>18. <strong>[ proudest moment ]</strong></p>
+                        </div>
+
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="section-badge"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Part 2: Definition Match</span>
+                        </div>
+                        <ul class="space-y-3 body-serif text-lg" style="color:#3a2d50;">
+                            <li>1. Theme <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">H</strong></li>
+                            <li>2. Lyrical <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">F</strong></li>
+                            <li>3. Descriptive <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">B</strong></li>
+                            <li>4. Free Verse <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">I</strong></li>
+                            <li>5. Repetition <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">D</strong></li>
+                            <li>6. Rhyme <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">J</strong></li>
+                            <li>7. Narrative <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">E</strong></li>
+                            <li>8. Metaphor <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">G</strong></li>
+                            <li>9. Tone <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">C</strong></li>
+                            <li>10. Structure <i data-lucide="arrow-right" class="inline w-4 h-4 mx-2" style="color:#a090b8;"></i> <strong style="color:#4a3670;">A</strong></li>
+                        </ul>
+                    </div>
+
+                    <!-- Column 2 Key -->
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="section-badge"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Part 3: Literary Situations</span>
+                        </div>
+                        <ol class="space-y-4 text-sm" style="color:#3a2d50;">
+                            <li><strong>Situation 1:</strong> Because it lacks a predictable pattern, this poem is a perfect example of <strong style="color:#4a3670; border-bottom: 2px solid #d4c5e8; padding-bottom: 1px; padding-left: 2px; padding-right: 2px;">Free Verse</strong>.</li>
+                            <li><strong>Situation 2:</strong> This figure of speech is a powerful <strong style="color:#4a3670; border-bottom: 2px solid #d4c5e8; padding-bottom: 1px; padding-left: 2px; padding-right: 2px;">Metaphor</strong>.</li>
+                            <li><strong>Situation 3:</strong> This triumphant and emotional attitude gives the poem a very strong <strong style="color:#4a3670; border-bottom: 2px solid #d4c5e8; padding-bottom: 1px; padding-left: 2px; padding-right: 2px;">Tone</strong>.</li>
+                            <li><strong>Situation 4:</strong> This careful arrangement of sounds at the end of the lines is called <strong style="color:#4a3670; border-bottom: 2px solid #d4c5e8; padding-bottom: 1px; padding-left: 2px; padding-right: 2px;">Rhyme</strong>.</li>
+                        </ol>
+
+                        <div class="flex items-center gap-3 mt-10 mb-4">
+                            <span class="section-badge"><i data-lucide="check-circle" style="width:14px;height:14px;"></i> Part 4: Guess the Tone</span>
+                        </div>
+                        <div class="space-y-4 text-sm" style="color:#3a2d50;">
+                            <p>1. <strong style="color:#4a3670;" class="font-mono text-base">[ Nostalgic ]</strong> <br><span class="text-xs italic" style="color:#6b5c8a;">Key words: still remember, sweet smell, safe and loved, wish I could go back, beautiful days.</span></p>
+                            <p>2. <strong style="color:#4a3670;" class="font-mono text-base">[ Angry ]</strong> <br><span class="text-xs italic" style="color:#6b5c8a;">Key words: absolutely unacceptable, tear down, completely ignored, destroyed, ugly, boring.</span></p>
+                            <p>3. <strong style="color:#4a3670;" class="font-mono text-base">[ Hopeful ]</strong> <br><span class="text-xs italic" style="color:#6b5c8a;">Key words: worst is behind us, fantastic opportunity, rebuild, learn, support each other.</span></p>
+                            <p>4. <strong style="color:#4a3670;" class="font-mono text-base">[ Anxious ]</strong> <br><span class="text-xs italic" style="color:#6b5c8a;">Key words: alone, empty, dark, holding his breath, suddenly, quiet, heavy footstep.</span></p>
+                            <p>5. <strong style="color:#4a3670;" class="font-mono text-base">[ Sarcastic ]</strong> <br><span class="text-xs italic" style="color:#6b5c8a;">Key words: just love it when, nothing quite like the joy, freezing rain, drive away, perfect start.</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="mt-12 pt-6 text-center" style="border-top: 1px solid #e8e0f0;">
+                    <p class="text-xs" style="color: #a090b8;">Poetry Vocabulary & Listening Worksheet · Prepared for B1+ Level</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
